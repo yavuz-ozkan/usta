@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">usta mark</title>
+  <desc id="d">A round workshop stamp with a toothed edge and worn ink. The word usta in the middle, with "tested, reviewed, proven" around the top, "before merge" around the bottom, and two eight-pointed stars between them.</desc>
+  <defs>
+    <path id="top" d="M 31.1,97.8 A 52,52 0 1 1 128.9,97.8"/>
+    <path id="bottom" d="M 19,80 A 61,61 0 0 0 141,80"/>
+    <!-- worn ink for the rings: slightly uneven edges and small gaps -->
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="1.0" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="4" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 3.45" result="holes"/>
+      <feComposite in="rough" in2="holes" operator="out"/>
+    </filter>
+    <!-- much lighter wear for the lettering, so it stays readable when small -->
+    <filter id="ink-light" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 2.9" result="holes"/>
+      <feComposite in="SourceGraphic" in2="holes" operator="out"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-8 80 80)" fill="#d97706">
+    <g filter="url(#ink)">
+      <!-- toothed outer edge: 48 teeth -->
+      <circle cx="80" cy="80" r="75.5" fill="none" stroke="#d97706" stroke-width="5" stroke-dasharray="5.93 3.953"/>
+      <circle cx="80" cy="80" r="71" fill="none" stroke="#d97706" stroke-width="3.2"/>
+      <circle cx="80" cy="80" r="66" fill="none" stroke="#d97706" stroke-width="1.1"/>
+      <circle cx="80" cy="80" r="43" fill="none" stroke="#d97706" stroke-width="1.6"/>
+    </g>
+    <g filter="url(#ink-light)">
+      <text font-size="9" font-weight="700" letter-spacing="1" text-anchor="middle">
+        <textPath href="#top" startOffset="50%">TESTED · REVIEWED · PROVEN</textPath>
+      </text>
+      <text font-size="9" font-weight="700" letter-spacing="2.4" text-anchor="middle">
+        <textPath href="#bottom" startOffset="50%">BEFORE MERGE</textPath>
+      </text>
+      <!-- eight-pointed stars: two squares, one turned 45 degrees -->
+      <g transform="translate(29.2 104.8)">
+        <rect x="-2.9" y="-2.9" width="5.8" height="5.8"/>
+        <rect x="-2.9" y="-2.9" width="5.8" height="5.8" transform="rotate(45)"/>
+      </g>
+      <g transform="translate(130.8 104.8)">
+        <rect x="-2.9" y="-2.9" width="5.8" height="5.8"/>
+        <rect x="-2.9" y="-2.9" width="5.8" height="5.8" transform="rotate(45)"/>
+      </g>
+      <text x="80" y="85" font-size="28" font-weight="800" text-anchor="middle" letter-spacing="0.5">usta</text>
+      <path d="M 68,101 l 7,7 l 18,-16" fill="none" stroke="#d97706" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
